@@ -15,51 +15,100 @@
             <a class="logo" href="index.html">INVERSAINTCAIRN <span>1278</span></a>
             <ul class="nav-links">
                 <li><a href="index.html">Home</a></li>
-<li><a href="index.html#about">About Us</a></li>
-<li><a href="rwm.html">RWM Roll</a></li>
-<li><a href="gallery.html">Gallery</a></li>
-<li><a href="shop.html" class="active">Lodge Shop</a></li>
-<li><a href="contact.html">Contact</a></li>
+                <li><a href="rwm.html">RWM Roll</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="shop.html" class="active">Lodge Shop</a></li>
+                <li><a href="contact.html">Contact</a></li>
             </ul>
         </nav>
     </header>
 
     <section id="shop" style="background-color: rgba(255,255,255,0.4); border-top: 1px solid var(--gold); border-bottom: 1px solid var(--gold);">
         <h2 class="section-title">Lodge Shop</h2>
-        <p style="text-align: center; margin-bottom: 2rem; color: var(--text-light);">Items available for purchase. Please use the enquiry button to arrange collection.</p>
+        <p style="text-align: center; margin-bottom: 2rem; color: var(--text-light);">Items available to Lodge members and invited guests. Please use the enquiry button.</p>
         
         <div class="shop-grid">
             <!-- SHOP ITEM 1 -->
             <div class="shop-item">
-                <img src="tie.png" alt="Lodge Tie">
+                <img src="images/tie.png" alt="Lodge Tie">
                 <h3>Inversaintcairn 1278 Tie</h3>
                 <p>Tie with embroidered lodge crest.</p>
-                <div class="shop-price">£25.00</div>
+                <div class="shop-price">£xx.00</div>
                 <a href="mailto:secretary@inversaintcairn1278.org?subject=Shop Enquiry: Lodge Tie" class="btn">Enquire to Purchase</a>
             </div>
 
             <!-- SHOP ITEM 2 -->
             <div class="shop-item">
-                <img src="sash.jpg" alt="Sash">
+                <img src="images/sash.jpg" alt="Sash">
                 <h3>Lodge Sash</h3>
                 <p>Inversaintcairn Sash featuring the Thistle.</p>
-                <div class="shop-price">£65.00</div>
-                <a href="mailto:secretary@inversaintcairn1278.org?subject=Shop Enquiry: Lapel Pin" class="btn">Enquire to Purchase</a>
+                <div class="shop-price">£xx.00</div>
+                <a href="mailto:secretary@inversaintcairn1278.org?subject=Shop Enquiry: Lodge Sash" class="btn">Enquire to Purchase</a>
             </div>
 
             <!-- SHOP ITEM 3 -->
             <div class="shop-item">
-                <img src="ritual.png" alt="Ritual Book">
-                <h3>History of the Lodge</h3>
+                <img src="images/ritual.png" alt="Ritual Book">
+                <h3>Lodge Ritual Book</h3>
                 <p>Inversaintcairn 1278, Lodge Ritual.</p>
                 <div class="shop-price">£15.00</div>
-                <a href="mailto:secretary@inversaintcairn1278.org?subject=Shop Enquiry: History Book" class="btn">Enquire to Purchase</a>
+                <a href="mailto:secretary@inversaintcairn1278.org?subject=Shop Enquiry: Lodge Ritual Book" class="btn">Enquire to Purchase</a>
+            </div>
+
+            <!-- SHOP ITEM 4 -->
+            <div class="shop-item">
+                <img src="images/mark penny.jpg" alt="Mark Token">
+                <h3>Lodge Mark Token</h3>
+                <p>Inversaintcairn 1278, Mark Token.</p>
+                <div class="shop-price">£5.00</div>
+                <a href="mailto:secretary@inversaintcairn1278.org?subject=Shop Enquiry: Mark Token" class="btn">Enquire to Purchase</a>
+            </div>
+
+            <!-- SHOP ITEM 5 -->
+            <div class="shop-item">
+                <img src="images/pin badge.jpg" alt="Lodge Pin Badge">
+                <h3>Lodge Pin Badge</h3>
+                <p>Inversaintcairn 1278, Pin Badge.</p>
+                <div class="shop-price">£5.00</div>
+                <a href="mailto:secretary@inversaintcairn1278.org?subject=Shop Enquiry: Lodge Pin Badge" class="btn">Enquire to Purchase</a>
             </div>
         </div>
     </section>
 
     <footer>
-        <p>&copy; 2024 Inversaintcairn 1278. All Rights Reserved.</p>
+        <p>&copy; 2026 Inversaintcairn 1278. All Rights Reserved.</p>
     </footer>
+
+    <!-- Lightbox overlay -->
+    <div id="lightbox" class="lightbox">
+        <button class="lightbox-close" aria-label="Close">&times;</button>
+        <img id="lightbox-img" src="" alt="">
+    </div>
+
+    <script>
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const closeBtn = lightbox.querySelector('.lightbox-close');
+
+        document.querySelectorAll('.shop-item img').forEach(img => {
+            img.style.cursor = 'pointer';
+            img.addEventListener('click', () => {
+                lightboxImg.src = img.src;
+                lightboxImg.alt = img.alt;
+                lightbox.classList.add('open');
+            });
+        });
+
+        function closeLightbox() {
+            lightbox.classList.remove('open');
+        }
+        closeBtn.addEventListener('click', closeLightbox);
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) closeLightbox();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeLightbox();
+        });
+    </script>
 </body>
 </html>
