@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Members Hub | Inversaintcairn 1278</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <script>
+        if (localStorage.getItem('memberAuth') !== 'yes') {
+            window.location.href = 'members.html';
+        }
+    </script>
+
+    <header>
+        <nav>
+            <a class="logo" href="index.html">INVERSAINTCAIRN <span>1278</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="rwm.html">RWM Roll</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="members.html" class="active">Members</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section style="background-color: rgba(255,255,255,0.4); border-top: 1px solid var(--gold); border-bottom: 1px solid var(--gold); padding: 4rem 1rem;">
+        <h2 class="section-title">Welcome to Members</h2>
+        <p style="text-align: center; margin-bottom: 2rem; color: var(--text-light);">Choose where you'd like to go.</p>
+
+        <div class="shop-grid">
+            <div class="shop-item">
+                <h3>Lodge Shop</h3>
+                <p>Browse and enquire about lodge items.</p>
+                <a href="shop.html" class="btn">Go to Shop</a>
+            </div>
+            <div class="shop-item">
+                <h3>Lodge Information</h3>
+                <p>Minutes, dues, C &amp; L, By-Laws and other reference material.</p>
+                <a href="lodge-info.html" class="btn">View Information</a>
+            </div>
+        </div>
+
+        <p style="text-align: center; margin-top: 2rem;">
+            <a href="#" onclick="logout(); return false;" style="color: var(--gold);">Log Out</a>
+        </p>
+    </section>
+
+    <footer>
+        <p>&copy; 2027 Inversaintcairn 1278. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        function logout() {
+            localStorage.removeItem('memberAuth');
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>
