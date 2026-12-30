@@ -10,6 +10,12 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <script>
+        if (localStorage.getItem('memberAuth') !== 'yes') {
+            window.location.href = 'members.html';
+        }
+    </script>
+
     <header>
         <nav>
             <a class="logo" href="index.html">INVERSAINTCAIRN <span>1278</span></a>
@@ -17,7 +23,7 @@
                 <li><a href="index.html">Home</a></li>
                 <li><a href="rwm.html">RWM Roll</a></li>
                 <li><a href="gallery.html">Gallery</a></li>
-                <li><a href="members.html">Members</a></li>
+                <li><a href="members-hub.html" class="active">Members</a></li>
                 <li><a href="contact.html">Contact</a></li>
             </ul>
         </nav>
@@ -26,7 +32,7 @@
     <section id="shop" style="background-color: rgba(255,255,255,0.4); border-top: 1px solid var(--gold); border-bottom: 1px solid var(--gold);">
         <h2 class="section-title">Lodge Shop</h2>
         <p style="text-align: center; margin-bottom: 2rem; color: var(--text-light);">Items available to Lodge members and invited guests. Please use the enquiry button.</p>
-        
+
         <div class="shop-grid">
             <!-- SHOP ITEM 1 -->
             <div class="shop-item">
@@ -73,6 +79,10 @@
                 <a href="mailto:secretary@inversaintcairn1278.org?subject=Shop Enquiry: Lodge Pin Badge" class="btn">Enquire to Purchase</a>
             </div>
         </div>
+
+        <p style="text-align: center; margin-top: 2rem;">
+            <a href="members-hub.html" style="color: var(--gold);">← Back to Members Hub</a>
+        </p>
     </section>
 
     <footer>
