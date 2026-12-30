@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lodge Information | Inversaintcairn 1278</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <script>
+        if (localStorage.getItem('memberAuth') !== 'yes') {
+            window.location.href = 'members.html';
+        }
+    </script>
+
+    <header>
+        <nav>
+            <a class="logo" href="index.html">INVERSAINTCAIRN <span>1278</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="rwm.html">RWM Roll</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="members.html" class="active">Members</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section style="background-color: rgba(255,255,255,0.4); border-top: 1px solid var(--gold); border-bottom: 1px solid var(--gold); padding: 4rem 1rem;">
+        <h2 class="section-title">Lodge Information</h2>
+        <p style="text-align: center; margin-bottom: 2rem; color: var(--text-light);">
+            Reference material for members of Inversaintcairn 1278.
+            <a href="members-hub.html" style="color: var(--gold);">← Back to Members Hub</a>
+        </p>
+
+        <div style="text-align: center; margin-bottom: 3rem;">
+            <a href="#minutes" class="btn">Minutes</a>
+            <a href="#dues" class="btn">Lodge Dues</a>
+            <a href="#cl" class="btn">C &amp; L</a>
+            <a href="#bylaws" class="btn">By-Laws</a>
+        </div>
+
+        <div id="minutes" class="shop-item" style="margin-bottom: 2rem;">
+            <h3>Minutes of Meeting</h3>
+            <p>Approved minutes from recent lodge meetings.</p>
+            <ul style="list-style: none; padding: 0;">
+                <li><a href="documents/minutes-2026-11.pdf" target="_blank" style="color: var(--gold);">November 2026</a></li>
+                <li><a href="documents/minutes-2026-10.pdf" target="_blank" style="color: var(--gold);">October 2026</a></li>
+            </ul>
+        </div>
+
+        <div id="dues" class="shop-item" style="margin-bottom: 2rem;">
+            <h3>Lodge Dues</h3>
+            <p>Annual subscription information and payment details.</p>
+            <p style="color: var(--text-light);">[Add dues amount, due date, and how to pay here.]</p>
+        </div>
+
+        <div id="cl" class="shop-item" style="margin-bottom: 2rem;">
+            <h3>C &amp; L</h3>
+            <p>Ceremonial and Lodge guidance material.</p>
+            <p style="color: var(--text-light);">[Add content or link to PDF here.]</p>
+        </div>
+
+        <div id="bylaws" class="shop-item">
+            <h3>By-Laws</h3>
+            <p>The By-Laws of Inversaintcairn 1278.</p>
+            <a href="documents/bylaws.pdf" target="_blank" class="btn">View By-Laws (PDF)</a>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2027 Inversaintcairn 1278. All Rights Reserved.</p>
+    </footer>
+</body>
+</html>
