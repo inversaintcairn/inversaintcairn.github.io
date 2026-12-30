@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Members | Inversaintcairn 1278</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- If already logged in, skip the gate -->
+    <script>
+        if (localStorage.getItem('memberAuth') === 'yes') {
+            window.location.href = 'members-hub.html';
+        }
+    </script>
+
+    <header>
+        <nav>
+            <a class="logo" href="index.html">INVERSAINTCAIRN <span>1278</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="rwm.html">RWM Roll</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="members-hub.html" class="active">Members</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section style="background-color: rgba(255,255,255,0.4); border-top: 1px solid var(--gold); border-bottom: 1px solid var(--gold); padding: 4rem 1rem; text-align: center;">
+        <h2 class="section-title">Members Area</h2>
+        <p style="margin-bottom: 2rem; color: var(--text-light);">Please enter your access code to continue.</p>
+
+        <div style="max-width: 320px; margin: 0 auto;">
+            <input type="password" id="code" placeholder="Access code"
+                   style="width: 100%; padding: 12px; margin-bottom: 1rem; border: 1px solid var(--gold); border-radius: 5px; box-sizing: border-box; font-family: 'Lora', serif;">
+            <button onclick="checkCode()" class="btn" style="width: 100%; cursor: pointer;">Enter</button>
+            <p id="error" style="color: #b91c1c; margin-top: 1rem; min-height: 1.2em;"></p>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2027 Inversaintcairn 1278. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        function checkCode() {
+            const entered = document.getElementById('code').value.trim();
+            const correctCode = 'Password123'; // ← your access code
+
+            if (entered === correctCode) {
+                localStorage.setItem('memberAuth', 'yes');
+                window.location.href = 'members-hub.html';
+            } else {
+                document.getElementById('error').textContent = 'Incorrect code. Please try again.';
+            }
+        }
+
+        document.getElementById('code').addEventListener('keydown', e => {
+            if (e.key === 'Enter') checkCode();
+        });
+    </script>
+</body>
+</html>
